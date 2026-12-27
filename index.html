@@ -50,6 +50,9 @@ body[data-who=mom] :is(.word,.kanji,.ex,.list b,.opt,.msg){font-family:"Hiragino
 .days :disabled{color:#767d88;background:#f6f7f8;border-color:#f6f7f8}
 pre{white-space:pre-wrap;font:inherit;font-size:17px;background:var(--soft);border-radius:14px;padding:16px;margin:0 0 12px;user-select:text}
 .note{background:#fff5d6;border-radius:12px;padding:12px 14px;font-size:17px}
+a.pick{color:#fff;font-size:28px;line-height:1.35;padding:18px;border:0}
+.pick small{display:block;font-size:18px;font-weight:400}
+a.pick.mom{background:#b8324c}a.pick.dad{background:#1c55a8}a.pick.me{background:#0b6b52}
 .score{width:100%;border-collapse:collapse;text-align:center;font-size:19px}
 .score th,.score td{padding:11px 4px;border-bottom:1px solid var(--line)}
 .score th:first-child{text-align:left}
@@ -72,6 +75,7 @@ const PEOPLE = {
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
 const who = PEOPLE[params.get('who')] ? params.get('who') : null;
+const isFamily = params.get('who')==='family';
 const inKakao = /KAKAOTALK/i.test(navigator.userAgent);
 const base = location.origin + location.pathname;
 
@@ -157,7 +161,7 @@ async function showBoard(){
       if(n && !r) return '';
       return `<tr class="${n?'':'today'}"><th scope="row">${n?+d.slice(5,7)+'/'+ +d.slice(8):'오늘'}</th>${ids.map(i=>cell(r&&r[i])).join('')}</tr>`;
     }).join('');
-    box.innerHTML=`<h2>가족 점수</h2><table class="score"><tr><th scope="col">날짜</th>${ids.map(i=>`<th scope="col">${i==='me'&&who&&who!=='me'?MY_NAME:PEOPLE[i].name}</th>`).join('')}</tr>${rows}</table>`;
+    box.innerHTML=`<h2>가족 점수</h2><table class="score"><tr><th scope="col">날짜</th>${ids.map(i=>`<th scope="col">${i==='me'&&(who==='mom'||who==='dad'||isFamily)?MY_NAME:PEOPLE[i].name}</th>`).join('')}</tr>${rows}</table>`;
   }catch(e){
     box.innerHTML='<h2>가족 점수</h2><p class="sub">점수를 못 불러왔어요. 내 점수는 휴대폰에 저장돼 있어요.</p><button id="retry">다시 불러오기</button>';
     box.querySelector('#retry').onclick=showBoard;
@@ -165,22 +169,32 @@ async function showBoard(){
 }
 
 /* ---------- 전달 화면 (기본 주소) ---------- */
-function messageFor(id){
-  const p=PEOPLE[id], t=today(id), d=kst().split('-');
-  const lines = wordsOf(id,t.day).map((x,i)=>`${i+1}. ${x.w}${x.pron?` [${x.pron}]`:''} : ${x.m}`);
-  return `📚 ${p.title} ${t.day}일차 (${+d[1]}/${+d[2]})\n\n${lines.join('\n')}\n\n👇 공부하고 시험 보기\n${base}?who=${id}`;
+const nameOf = id => id==='me' ? MY_NAME : PEOPLE[id].name;
+const lessonLine = id => { const t=today(id); return `${t.round>1?`${t.round}회차 `:''}${t.day}일차, ${PEOPLE[id].per}개`; };
+function familyMessage(){
+  const d=kst().split('-');
+  return `📚 오늘의 단어 (${+d[1]}/${+d[2]})\n\n${['mom','dad','me'].map(id=>`${nameOf(id)} ${id==='mom'?'일본어':'영어'} ${lessonLine(id)}`).join('\n')}\n\n👇 눌러서 본인 이름을 고르세요\n${base}?who=family`;
 }
 function hub(){
   document.body.dataset.who='';
   const d=kst().split('-');
-  draw(`<h1>오늘의 단어 보내기</h1><p class="sub">${+d[1]}월 ${+d[2]}일</p>
-  ${['mom','dad'].map(id=>`<h2>${PEOPLE[id].title}</h2><pre>${messageFor(id)}</pre>
-    <button class="main send" data-id="${id}">${PEOPLE[id].name}한테 보내기</button>
-    <button class="copy" data-id="${id}">글 복사</button>`).join('')}
-  <h2>내 단어</h2><a class="btn" href="?who=me">비즈니스 영어 공부하기</a><div id="board"></div>`);
+  draw(`<h1>오늘의 단어 보내기</h1><p class="sub">${+d[1]}월 ${+d[2]}일. 가족방에 한 번만 보내면 돼요.</p>
+  <pre>${familyMessage()}</pre>
+  <button class="main send">가족방에 보내기</button>
+  <button class="copy">글 복사</button>
+  <a class="btn" href="?who=me">내 단어 공부하기</a><div id="board"></div>`);
   showBoard();
-  on('.send',el=>send(messageFor(el.dataset.id),el));
-  on('.copy',async el=>{ el.textContent = await copy(messageFor(el.dataset.id)) ? '복사됐어요' : '글을 길게 눌러 복사하세요'; });
+  on('.send',el=>send(familyMessage(),el));
+  on('.copy',async el=>{ el.textContent = await copy(familyMessage()) ? '복사됐어요' : '글을 길게 눌러 복사하세요'; });
+}
+
+/* ---------- 가족 화면: 본인 이름 고르기 ---------- */
+function family(){
+  document.body.dataset.who='';
+  draw(`<h1>누구세요?</h1><p class="sub">본인 이름을 누르면 오늘 단어가 나와요.</p>
+  ${['mom','dad','me'].map(id=>`<a class="btn pick ${id}" href="?who=${id}">${nameOf(id)}<small>${id==='mom'?'일본어':'영어'} ${lessonLine(id)}${today(id).passed?'. 오늘 시험 끝!':''}</small></a>`).join('')}
+  <div id="board"></div>`);
+  showBoard();
 }
 
 /* ---------- 학습자 ---------- */
@@ -315,12 +329,13 @@ if(params.get('code')){   // 카카오 연결할 때 한 번만 쓰는 화면
 }else if(who){
   P=PEOPLE[who]; all=parse(who); document.body.dataset.who=who; document.title=P.title; load(); home();
 }else{
-  hub();
-  // 엄마·아빠 진도를 받아온 뒤 맞는 일차로 다시 그린다
+  const show = isFamily ? family : hub;
+  show();
+  // 진도를 받아온 뒤 맞는 일차로 다시 그린다
   if(API){
     app.querySelectorAll('.send,.copy').forEach(b=>b.disabled=true);
-    api().then(j=>{ mergeProgress(j.progress||{}); hub(); })
-      .catch(()=>{ hub(); $('h1').insertAdjacentHTML('afterend','<p class="note">진도를 못 불러왔어요. 일차가 맞는지 확인하고 보내세요.</p>'); });
+    api().then(j=>{ mergeProgress(j.progress||{}); show(); })
+      .catch(()=>{ show(); if(!isFamily) $('h1').insertAdjacentHTML('afterend','<p class="note">진도를 못 불러왔어요. 일차가 맞는지 확인하고 보내세요.</p>'); });
   }
 }
 </script>

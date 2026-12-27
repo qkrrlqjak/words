@@ -115,196 +115,196 @@ hungry|배고픈|I'm getting hungry.|슬슬 배고파요.
 late|늦은|Sorry, I'm late.|늦어서 미안해요.
 ready|준비된|Are you ready to go?|갈 준비 됐어요?
 thirsty|목마른|I'm really thirsty.|정말 목말라요.
-menu|메뉴판|Could I see the menu, please?|메뉴판 좀 볼 수 있을까요?
-order|주문하다|I'd like to order now.|지금 주문할게요.
-recommend|추천하다|What do you recommend?|뭘 추천하세요?
-bill|계산서|Can we have the bill, please?|계산서 주시겠어요?
-spicy|매운|Is this dish spicy?|이 요리 매운가요?
-delicious|맛있는|This soup is delicious.|이 수프 맛있네요.
-allergic|알레르기가 있는|I'm allergic to peanuts.|저는 땅콩 알레르기가 있어요.
-takeout|포장 음식|Let's get takeout tonight.|오늘 밤은 포장해서 먹어요.
-reservation|(식당·숙소) 예약|I have a reservation for two.|두 명 예약했어요.
-dessert|후식|Would you like some dessert?|후식 드시겠어요?
-straight|똑바로, 곧장|Go straight for two blocks.|두 블록 곧장 가세요.
-corner|모퉁이|Turn left at the corner.|모퉁이에서 왼쪽으로 도세요.
-nearby|근처에|Is there a bank nearby?|근처에 은행 있나요?
-far|먼|Is it far from here?|여기서 먼가요?
-lost|길을 잃은|I think I'm lost.|길을 잃은 것 같아요.
-subway|지하철|Where is the subway station?|지하철역이 어디예요?
-crowded|붐비는|The bus is always crowded.|그 버스는 항상 붐벼요.
-arrive|도착하다|What time do we arrive?|우리 몇 시에 도착해요?
-leave|떠나다, 출발하다|The train leaves at noon.|기차는 정오에 출발해요.
-traffic|교통량, 차 막힘|The traffic is terrible today.|오늘 차가 정말 막히네요.
-airport|공항|How do I get to the airport?|공항에 어떻게 가나요?
-passport|여권|May I see your passport?|여권 보여주시겠어요?
-luggage|짐, 수하물|My luggage hasn't come out yet.|제 짐이 아직 안 나왔어요.
-flight|항공편|My flight was delayed.|제 비행기가 지연됐어요.
-departure|출발|Please check your departure time.|출발 시간을 확인하세요.
-window seat|창가 자리|I'd like a window seat.|창가 자리로 주세요.
-customs|세관|We went through customs quickly.|세관을 빨리 통과했어요.
-vacation|휴가|I'm here on vacation.|휴가로 왔어요.
-souvenir|기념품|I bought some souvenirs.|기념품을 좀 샀어요.
-sightseeing|관광|We went sightseeing in the city.|시내 관광을 했어요.
-price|가격|What's the price of this shirt?|이 셔츠 가격이 얼마예요?
-discount|할인|Can I get a discount?|할인 받을 수 있나요?
-receipt|영수증|I need a receipt, please.|영수증 주세요.
-refund|환불|I'd like a refund.|환불하고 싶어요.
-exchange|교환하다|Can I exchange this for a bigger size?|더 큰 사이즈로 바꿀 수 있나요?
-try on|입어보다|Can I try this on?|이거 입어봐도 돼요?
-fit|(크기가) 맞다|These pants don't fit me.|이 바지는 저한테 안 맞아요.
-expensive|비싼|That's too expensive.|너무 비싸요.
-cheap|값싼|I'm looking for a cheap watch.|싼 시계를 찾고 있어요.
-cash|현금|Do you take cash?|현금 받으세요?
-weather|날씨|How's the weather there?|거기 날씨 어때요?
-sunny|화창한|It's sunny today.|오늘 화창해요.
-cloudy|흐린|It will be cloudy this afternoon.|오늘 오후엔 흐릴 거예요.
-humid|습한|Summer in Korea is humid.|한국 여름은 습해요.
-freezing|몹시 추운|It's freezing outside.|밖이 엄청 추워요.
-umbrella|우산|Take an umbrella with you.|우산 가져가세요.
-forecast|예보|The forecast says it will snow.|예보에서 눈이 온대요.
-season|계절|What's your favorite season?|어떤 계절을 제일 좋아하세요?
-warm|따뜻한|It's nice and warm in here.|여기 안은 참 따뜻하네요.
-storm|폭풍|A storm is coming tonight.|오늘 밤 폭풍이 와요.
-headache|두통|I have a headache.|머리가 아파요.
-fever|열|My son has a fever.|아들이 열이 나요.
-cough|기침|I can't stop coughing.|기침이 멈추질 않아요.
-medicine|약|Take this medicine after meals.|이 약을 식후에 드세요.
-hurt|아프다, 다치게 하다|My back hurts.|허리가 아파요.
-pharmacy|약국|Where is the nearest pharmacy?|가장 가까운 약국이 어디예요?
-exercise|운동하다|I exercise every morning.|매일 아침 운동해요.
-tired|피곤한|You look tired today.|오늘 피곤해 보여요.
-rest|쉬다|You should rest for a few days.|며칠 쉬셔야 해요.
-healthy|건강한|I try to eat healthy food.|건강한 음식을 먹으려고 해요.
-glad|기쁜, 반가운|I'm glad to see you.|만나서 반가워요.
-worried|걱정하는|I'm worried about the test.|시험이 걱정돼요.
-excited|신난, 들뜬|I'm excited about the trip.|여행 갈 생각에 신나요.
-bored|지루한|I'm so bored at home.|집에 있으니 너무 지루해요.
-angry|화난|Why are you angry with me?|왜 나한테 화났어요?
-surprised|놀란|I was surprised by the news.|그 소식에 놀랐어요.
-nervous|긴장한|I always get nervous on stage.|무대에 서면 늘 긴장돼요.
-proud|자랑스러운|I'm proud of my family.|우리 가족이 자랑스러워요.
-lonely|외로운|He feels lonely sometimes.|그는 가끔 외로워해요.
-disappointed|실망한|I was disappointed with the food.|음식에 실망했어요.
-neighbor|이웃|My neighbor is very kind.|제 이웃은 아주 친절해요.
-relative|친척|We visit relatives on holidays.|명절에 친척을 방문해요.
-wedding|결혼식|I went to a wedding last week.|지난주에 결혼식에 갔어요.
-birthday|생일|When is your birthday?|생일이 언제예요?
-married|결혼한|We've been married for 30 years.|우리는 결혼한 지 30년 됐어요.
-retire|은퇴하다|My friend retired last year.|제 친구는 작년에 은퇴했어요.
-introduce|소개하다|Let me introduce my wife.|제 아내를 소개할게요.
-invite|초대하다|Thank you for inviting me.|초대해 줘서 고마워요.
-visit|방문하다|Come visit us anytime.|언제든 놀러 오세요.
-gift|선물|This is a small gift for you.|작은 선물이에요.
-breakfast|아침 식사|What did you have for breakfast?|아침으로 뭐 드셨어요?
-laundry|빨래|I do the laundry on Sundays.|일요일마다 빨래를 해요.
-dishes|설거지거리, 그릇|I'll wash the dishes.|설거지는 내가 할게요.
-trash|쓰레기|Please take out the trash.|쓰레기 좀 내다 버려 주세요.
-fix|고치다|Can you fix this chair?|이 의자 고칠 수 있어요?
-broken|고장 난, 부서진|The elevator is broken.|엘리베이터가 고장 났어요.
-turn off|끄다|Please turn off the light.|불 좀 꺼 주세요.
-turn on|켜다|Can you turn on the TV?|TV 좀 켜 줄래요?
-clean|청소하다|I cleaned the house yesterday.|어제 집을 청소했어요.
-key|열쇠|I can't find my key.|열쇠를 못 찾겠어요.
-understand|이해하다|Sorry, I don't understand.|죄송해요, 이해를 못 했어요.
-explain|설명하다|Could you explain that again?|다시 설명해 주시겠어요?
-repeat|반복하다|Can you repeat that, please?|다시 말씀해 주시겠어요?
-slowly|천천히|Please speak slowly.|천천히 말씀해 주세요.
-mean|의미하다|What does this word mean?|이 단어는 무슨 뜻이에요?
-agree|동의하다|I agree with you.|당신 말에 동의해요.
-decide|결정하다|I haven't decided yet.|아직 결정 못 했어요.
-guess|추측하다|Can you guess my age?|제 나이 맞혀 볼래요?
-remember|기억하다|Do you remember me?|저 기억하세요?
-promise|약속하다|I promise I'll call you.|꼭 전화할게요, 약속해요.
-answer|대답하다|He didn't answer the phone.|그는 전화를 받지 않았어요.
-practice|연습하다|I practice English every day.|매일 영어를 연습해요.
-hobby|취미|My hobby is fishing.|제 취미는 낚시예요.
-hiking|등산|Let's go hiking this weekend.|이번 주말에 등산 가요.
-prefer|더 좋아하다|I prefer tea to coffee.|커피보다 차를 더 좋아해요.
-favorite|가장 좋아하는|This is my favorite song.|제가 제일 좋아하는 노래예요.
-enjoy|즐기다|Did you enjoy the movie?|영화 재미있게 봤어요?
-relax|느긋하게 쉬다|I just want to relax at home.|그냥 집에서 느긋하게 쉬고 싶어요.
-interesting|흥미로운|That's an interesting story.|흥미로운 이야기네요.
-weekend|주말|How was your weekend?|주말 어떻게 보냈어요?
-join|함께하다|Would you like to join us?|우리랑 같이 할래요?
-ticket|표|I bought two tickets.|표 두 장을 샀어요.
-early|일찍|I woke up early today.|오늘 일찍 일어났어요.
-already|이미, 벌써|I've already eaten.|벌써 먹었어요.
-yet|아직|I'm not finished yet.|아직 안 끝났어요.
-soon|곧|See you soon.|곧 봐요.
-until|~까지|The store is open until ten.|그 가게는 10시까지 열어요.
-during|~ 동안|I slept during the flight.|비행 중에 잤어요.
-usually|보통|I usually get up at six.|보통 6시에 일어나요.
-sometimes|가끔|I sometimes cook dinner.|가끔 저녁을 요리해요.
-never|절대 ~않다|I never drink coffee at night.|밤에는 절대 커피를 안 마셔요.
-recently|최근에|Have you seen him recently?|최근에 그를 봤어요?
-hurry|서두르다|Hurry up, or we'll miss the bus.|서둘러요, 안 그러면 버스 놓쳐요.
-wait|기다리다|Please wait a moment.|잠시만 기다려 주세요.
-follow|따라가다|Follow me, please.|저를 따라오세요.
-carry|들고 가다, 나르다|Can you help me carry this?|이거 드는 것 좀 도와줄래요?
-drop|떨어뜨리다|You dropped your wallet.|지갑 떨어뜨리셨어요.
-pick up|데리러 가다, 집어 들다|I'll pick you up at seven.|7시에 데리러 갈게요.
-put|놓다, 두다|Put it on the table.|탁자 위에 놓으세요.
-throw away|버리다|Don't throw away that box.|그 상자 버리지 마세요.
-bring|가져오다|Bring your jacket.|재킷 가져오세요.
-return|돌려주다, 돌아오다|I need to return this book.|이 책을 반납해야 해요.
-charge|충전하다|I need to charge my phone.|휴대폰을 충전해야 해요.
-battery|배터리|My battery is almost dead.|배터리가 거의 다 됐어요.
-message|메시지|I sent you a message.|메시지 보냈어요.
-password|비밀번호|What's the Wi-Fi password?|와이파이 비밀번호가 뭐예요?
-photo|사진|Could you take a photo of us?|저희 사진 좀 찍어 주시겠어요?
-search|찾다, 검색하다|I searched for it online.|인터넷으로 검색해 봤어요.
-download|내려받다|Download the app first.|먼저 앱을 내려받으세요.
-call back|다시 전화하다|I'll call you back later.|나중에 다시 전화할게요.
-address|주소|What's your address?|주소가 어떻게 되세요?
-delivery|배달|The delivery came this morning.|배달이 오늘 아침에 왔어요.
-help|돕다|Can you help me?|도와주시겠어요?
-emergency|응급 상황|Call 911 in an emergency.|응급 상황에는 911에 전화하세요.
-careful|조심하는|Be careful on the stairs.|계단에서 조심하세요.
-dangerous|위험한|It's dangerous to swim here.|여기서 수영하는 건 위험해요.
-accident|사고|There was a car accident.|교통사고가 있었어요.
-stolen|도난당한|My bag was stolen.|가방을 도난당했어요.
-police|경찰|Please call the police.|경찰을 불러 주세요.
-safe|안전한|Is this area safe at night?|이 지역은 밤에 안전한가요?
-fire|불, 화재|The fire started in the kitchen.|불이 부엌에서 시작됐어요.
-insurance|보험|Do you have travel insurance?|여행자 보험 있으세요?
-hotel|호텔|Our hotel is near the beach.|우리 호텔은 해변 근처예요.
-check in|체크인하다, 투숙 수속을 하다|I'd like to check in.|체크인하고 싶어요.
-towel|수건|Could we get more towels?|수건 좀 더 주시겠어요?
-floor|층, 바닥|My room is on the fifth floor.|제 방은 5층에 있어요.
-noisy|시끄러운|The next room is too noisy.|옆방이 너무 시끄러워요.
-quiet|조용한|Do you have a quiet room?|조용한 방 있나요?
-empty|비어 있는|This seat is empty.|이 자리는 비어 있어요.
-include|포함하다|Is breakfast included?|아침 식사가 포함인가요?
-extra|추가의|Is there an extra charge?|추가 요금이 있나요?
-view|전망|The room has a great view.|방 전망이 아주 좋아요.
-maybe|아마도|Maybe we can meet on Friday.|아마 금요일에 만날 수 있을 거예요.
-probably|아마, 십중팔구|It will probably rain.|아마 비가 올 거예요.
-actually|사실은|Actually, I've been here before.|사실 여기 와 본 적 있어요.
-exactly|정확히|That's exactly what I wanted.|바로 그게 제가 원한 거예요.
-especially|특히|I love fruit, especially pears.|과일을 좋아해요, 특히 배요.
-enough|충분한|We have enough time.|시간은 충분해요.
-almost|거의|We're almost there.|거의 다 왔어요.
-together|함께|Let's have lunch together.|같이 점심 먹어요.
-instead|대신에|Let's walk instead.|대신 걸어가요.
-anyway|어쨌든|Thanks anyway.|어쨌든 고마워요.
-important|중요한|Health is the most important thing.|건강이 제일 중요해요.
-difficult|어려운|English is difficult but fun.|영어는 어렵지만 재미있어요.
-easy|쉬운|This recipe is easy.|이 요리법은 쉬워요.
-different|다른|These two are different.|이 둘은 달라요.
-same|같은|We're the same age.|우리는 동갑이에요.
-possible|가능한|Is it possible to change the date?|날짜를 바꾸는 게 가능한가요?
-wrong|잘못된, 틀린|Something is wrong with my phone.|제 휴대폰이 뭔가 이상해요.
-sure|확신하는|Are you sure about that?|그거 확실해요?
-perfect|완벽한|Your timing is perfect.|타이밍이 완벽해요.
-useful|유용한|This map is very useful.|이 지도 아주 유용하네요.
-save|절약하다, 저장하다|I'm trying to save money.|돈을 아끼려고 해요.
-spend|(돈·시간을) 쓰다|I spent too much money today.|오늘 돈을 너무 많이 썼어요.
-share|나누다, 함께 쓰다|Let's share this pizza.|이 피자 나눠 먹어요.
-choose|고르다|You can choose any color.|아무 색이나 고르세요.
-change|바꾸다, 잔돈|Keep the change.|잔돈은 가지세요.
-finish|끝내다|What time do you finish work?|몇 시에 일이 끝나요?
-matter|중요하다, 문제|It doesn't matter.|상관없어요.
-wish|바라다|I wish you good luck.|행운을 빌어요.
+hesitate|망설이다|Don't hesitate to ask for help.|도움이 필요하면 망설이지 말고 말하세요.
+figure out|알아내다, 이해하다|I can't figure out how this works.|이게 어떻게 작동하는지 모르겠어요.
+run into|우연히 마주치다|I ran into an old friend at the market.|시장에서 옛 친구를 우연히 만났어요.
+put off|미루다|Stop putting off your checkup.|건강검진 좀 그만 미루세요.
+get along|사이좋게 지내다|I get along well with my neighbors.|저는 이웃들과 잘 지내요.
+look forward to|~을 고대하다|I'm looking forward to seeing you.|만나기를 고대하고 있어요.
+convince|납득시키다|She convinced me to try yoga.|그녀가 요가를 해 보라고 저를 납득시켰어요.
+regret|후회하다|I regret not learning to swim.|수영을 안 배운 걸 후회해요.
+embarrassed|창피한|I was embarrassed when I forgot his name.|그의 이름을 잊어버려서 창피했어요.
+appreciate|고맙게 여기다|I really appreciate your advice.|조언 정말 고마워요.
+reliable|믿을 만한|This old car is still reliable.|이 오래된 차는 아직 믿을 만해요.
+complain|불평하다|He never complains about his job.|그는 일에 대해 절대 불평하지 않아요.
+take care of|~을 돌보다|I take care of my grandson on Mondays.|월요일마다 손주를 돌봐요.
+run out of|~이 다 떨어지다|We've run out of rice.|쌀이 다 떨어졌어요.
+give up|포기하다|I gave up smoking ten years ago.|10년 전에 담배를 끊었어요.
+used to|(예전에) ~하곤 했다|I used to play soccer every weekend.|예전엔 주말마다 축구를 하곤 했어요.
+be supposed to|~하기로 되어 있다|We're supposed to meet at noon.|정오에 만나기로 되어 있어요.
+end up|결국 ~하게 되다|We ended up staying home.|결국 집에 있게 됐어요.
+make sure|확실히 하다|Make sure you lock the door.|문을 꼭 잠갔는지 확인하세요.
+come up with|(생각을) 떠올리다|She came up with a great idea.|그녀가 좋은 생각을 떠올렸어요.
+symptom|증상|What are your symptoms?|증상이 어떠세요?
+prescription|처방전|You need a prescription for this medicine.|이 약은 처방전이 필요해요.
+allergy|알레르기|My allergies get worse in spring.|봄이면 알레르기가 심해져요.
+recover|회복하다|It took me a month to recover.|회복하는 데 한 달 걸렸어요.
+sore|(근육·목이) 쑤시는, 따가운|My throat is a little sore.|목이 좀 따가워요.
+dizzy|어지러운|I feel dizzy when I stand up.|일어서면 어지러워요.
+blood pressure|혈압|I check my blood pressure every day.|매일 혈압을 재요.
+surgery|수술|He had knee surgery last month.|그는 지난달에 무릎 수술을 받았어요.
+side effect|부작용|Are there any side effects?|부작용이 있나요?
+work out|운동하다|I work out three times a week.|일주일에 세 번 운동해요.
+layover|경유 대기 시간|We have a three-hour layover in Tokyo.|도쿄에서 세 시간 경유해요.
+boarding pass|탑승권|Please show me your boarding pass.|탑승권을 보여 주세요.
+aisle|통로|I'd prefer an aisle seat.|통로 쪽 자리가 더 좋아요.
+declare|(세관에) 신고하다|Do you have anything to declare?|신고하실 물건이 있나요?
+exchange rate|환율|What's the exchange rate today?|오늘 환율이 어떻게 되나요?
+connecting flight|연결 항공편|I missed my connecting flight.|연결 항공편을 놓쳤어요.
+destination|목적지|What's your final destination?|최종 목적지가 어디세요?
+fare|(교통) 요금|How much is the bus fare?|버스 요금이 얼마예요?
+detour|우회로|We had to take a detour.|우회로로 가야 했어요.
+jet lag|시차 피로|I still have jet lag.|아직 시차 적응이 안 됐어요.
+overcharge|바가지를 씌우다|I think you overcharged me.|요금을 더 받으신 것 같아요.
+bargain|싸게 산 물건, 특가품|This coat was a real bargain.|이 코트는 정말 싸게 샀어요.
+afford|~할 형편이 되다|I can't afford a new car.|새 차를 살 형편이 안 돼요.
+refundable|환불 가능한|Is this ticket refundable?|이 표는 환불되나요?
+warranty|품질 보증서|Does it come with a warranty?|품질 보증이 되나요?
+defective|결함이 있는|The heater I bought is defective.|제가 산 히터에 결함이 있어요.
+worth|~할 가치가 있는|It's worth the money.|돈 낼 가치가 있어요.
+checkout|계산대|The line at the checkout is long.|계산대 줄이 길어요.
+in stock|재고가 있는|Do you have this in stock?|이거 재고 있나요?
+receipt|영수증|I lost the receipt.|영수증을 잃어버렸어요.
+ingredient|재료|What are the main ingredients?|주재료가 뭐예요?
+leftover|남은 음식|Let's have the leftovers for lunch.|점심은 남은 음식을 먹어요.
+bland|싱거운|The soup tastes a bit bland.|국이 좀 싱거워요.
+appetite|식욕|I've lost my appetite.|입맛이 없어요.
+greasy|기름진|I try to avoid greasy food.|기름진 음식은 피하려고 해요.
+well done|(고기를) 완전히 익힌|I'd like my steak well done.|스테이크는 완전히 익혀 주세요.
+split the bill|나눠서 계산하다|Let's split the bill.|나눠서 계산해요.
+treat|한턱내다|Put your wallet away. I'll treat you.|지갑 넣으세요. 제가 살게요.
+specialty|대표 요리, 특산품|What's the house specialty?|이 집 대표 요리가 뭐예요?
+starving|몹시 배고픈|Hurry up, I'm starving.|서둘러요, 배고파 죽겠어요.
+relieved|안도한|I was relieved to hear the news.|그 소식을 듣고 안심했어요.
+frustrated|답답한, 좌절한|I get frustrated when I can't hear well.|잘 안 들리면 답답해요.
+exhausted|기진맥진한|I'm exhausted after the hike.|등산하고 나니 기진맥진이에요.
+jealous|질투하는, 부러워하는|I'm so jealous of your garden.|당신 정원이 정말 부러워요.
+grateful|감사하는|I'm grateful for my health.|건강한 것에 감사해요.
+curious|궁금한|I'm curious about your hometown.|당신 고향이 궁금해요.
+annoyed|짜증 난|She was annoyed by the noise.|그녀는 소음 때문에 짜증이 났어요.
+confident|자신 있는|I'm confident about my cooking.|요리는 자신 있어요.
+overwhelmed|(일이 많아) 벅찬|I feel overwhelmed with work.|일이 너무 많아서 벅차요.
+nostalgic|옛 생각이 나는|This song makes me nostalgic.|이 노래를 들으면 옛 생각이 나요.
+stubborn|고집 센|My father is very stubborn.|우리 아버지는 고집이 아주 세요.
+generous|후한, 너그러운|He is generous with his time.|그는 남에게 시간을 아끼지 않아요.
+considerate|사려 깊은|Thank you for being so considerate.|이렇게 배려해 줘서 고마워요.
+outgoing|외향적인|My daughter is very outgoing.|제 딸은 아주 외향적이에요.
+shy|수줍음 많은|He was shy as a child.|그는 어릴 때 수줍음이 많았어요.
+patient|참을성 있는|You have to be patient with kids.|아이들에게는 참을성이 있어야 해요.
+sensible|분별 있는, 합리적인|That sounds like a sensible plan.|합리적인 계획 같네요.
+talkative|말이 많은|My barber is very talkative.|제 이발사는 말이 아주 많아요.
+down-to-earth|소탈한|She's famous but down-to-earth.|그녀는 유명하지만 소탈해요.
+sense of humor|유머 감각|He has a great sense of humor.|그는 유머 감각이 뛰어나요.
+get rid of|~을 없애다, 처분하다|I got rid of my old clothes.|헌 옷을 처분했어요.
+clean up|말끔히 치우다|Let's clean up before the guests come.|손님 오기 전에 말끔히 치워요.
+leak|(물이) 새다|The kitchen sink is leaking.|부엌 싱크대에서 물이 새요.
+plug in|전원을 꽂다|Did you plug in the rice cooker?|밥솥 전원 꽂았어요?
+replace|교체하다|I need to replace the light bulb.|전구를 교체해야 해요.
+chore|집안일|We share the household chores.|우리는 집안일을 나눠서 해요.
+vacuum|진공청소기로 밀다|I vacuum the living room every day.|매일 거실을 청소기로 밀어요.
+clogged|막힌|The drain is clogged again.|배수구가 또 막혔어요.
+utility bill|공과금 고지서|Our utility bill went up this winter.|올겨울 공과금이 올랐어요.
+neighborhood|동네|This is a quiet neighborhood.|여기는 조용한 동네예요.
+postpone|연기하다|The game was postponed because of rain.|비 때문에 경기가 연기됐어요.
+cancel|취소하다|I'd like to cancel my reservation.|예약을 취소하고 싶어요.
+show up|나타나다|He didn't show up for dinner.|그는 저녁 자리에 나타나지 않았어요.
+make it|시간 맞춰 가다, 참석하다|I'm sorry, I can't make it tonight.|미안하지만 오늘 밤엔 못 가요.
+on time|제시간에|The train arrived right on time.|기차가 딱 제시간에 도착했어요.
+in advance|미리|You should book in advance.|미리 예약하는 게 좋아요.
+last minute|막판의|It was a last-minute decision.|막판에 내린 결정이었어요.
+drop by|잠깐 들르다|Drop by anytime you like.|언제든 편할 때 들르세요.
+catch up|밀린 이야기를 나누다|Let's catch up over coffee.|커피 마시면서 밀린 이야기해요.
+hang out|어울려 놀다|I hung out with my friends yesterday.|어제 친구들이랑 어울렸어요.
+misunderstand|오해하다|I think you misunderstood me.|제 말을 오해하신 것 같아요.
+pronounce|발음하다|How do you pronounce this word?|이 단어는 어떻게 발음해요?
+interrupt|(말을) 끊다, 방해하다|Sorry to interrupt you.|말씀 중에 끼어들어 죄송해요.
+mention|언급하다|Did he mention the price?|그가 가격을 언급했나요?
+bring up|(화제를) 꺼내다|Don't bring up politics at dinner.|저녁 자리에서 정치 얘기는 꺼내지 마세요.
+point out|지적하다|Thank you for pointing out my mistake.|제 실수를 지적해 줘서 고마워요.
+exaggerate|과장하다|He always exaggerates his stories.|그는 항상 이야기를 과장해요.
+rumor|소문|I heard a rumor about the new store.|새 가게에 대한 소문을 들었어요.
+argue|말다툼하다|They argue over small things.|그들은 사소한 일로 말다툼해요.
+make up|화해하다|We argued, but we made up quickly.|다퉜지만 금방 화해했어요.
+raise|(아이를) 키우다|They raised three children.|그들은 아이 셋을 키웠어요.
+grow up|자라다, 성장하다|I grew up in a small town.|저는 작은 마을에서 자랐어요.
+take after|~을 닮다|My son takes after his mother.|아들은 엄마를 닮았어요.
+in-laws|배우자의 가족|We visit my in-laws twice a year.|1년에 두 번 배우자 가족을 찾아가요.
+anniversary|기념일|It's our 30th wedding anniversary.|우리 결혼 30주년이에요.
+retirement|은퇴|I started painting after retirement.|은퇴 후에 그림을 시작했어요.
+generation|세대|Our generation worked very hard.|우리 세대는 정말 열심히 일했어요.
+childhood|어린 시절|I have happy childhood memories.|행복한 어린 시절 추억이 있어요.
+relationship|관계|They have a close relationship.|그들은 관계가 가까워요.
+support|지지하다, 부양하다|My family always supports me.|가족은 항상 저를 지지해 줘요.
+humidity|습도|The humidity is killing me.|습해서 죽겠어요.
+chilly|쌀쌀한|It gets chilly at night.|밤에는 쌀쌀해져요.
+drizzle|이슬비가 내리다|It's only drizzling now.|지금은 이슬비만 내려요.
+pour|(비가) 퍼붓다|It's been pouring all day.|하루 종일 비가 퍼붓고 있어요.
+clear up|(날씨가) 개다|I hope it clears up soon.|날이 곧 개면 좋겠어요.
+heat wave|폭염|The heat wave lasted two weeks.|폭염이 2주 동안 이어졌어요.
+slippery|미끄러운|The road is slippery after the snow.|눈이 온 뒤라 길이 미끄러워요.
+scenery|경치|The scenery was breathtaking.|경치가 숨이 막힐 정도였어요.
+sunset|일몰, 노을|We watched the sunset from the beach.|해변에서 노을을 봤어요.
+fine dust|미세먼지|The fine dust is bad today.|오늘 미세먼지가 심해요.
+rush hour|출퇴근 혼잡 시간|I avoid driving during rush hour.|출퇴근 시간에는 운전을 피해요.
+stuck|갇힌, 꼼짝 못 하는|I'm stuck in traffic.|차가 막혀서 꼼짝 못 하고 있어요.
+transfer|갈아타다|Transfer to Line 2 at City Hall.|시청역에서 2호선으로 갈아타세요.
+get off|(차에서) 내리다|I get off at the next stop.|저는 다음 정류장에서 내려요.
+give someone a ride|차로 태워 주다|Can you give me a ride home?|집까지 태워 주실래요?
+pull over|차를 길가에 세우다|Please pull over here.|여기 세워 주세요.
+flat tire|펑크 난 타이어|I had a flat tire on the highway.|고속도로에서 타이어가 펑크 났어요.
+speed limit|제한 속도|What's the speed limit here?|여기 제한 속도가 얼마예요?
+license|면허증|I renewed my driver's license.|운전면허증을 갱신했어요.
+shortcut|지름길|I know a shortcut to the station.|역으로 가는 지름길을 알아요.
+sign up|가입하다, 신청하다|I signed up for an English class.|영어 수업을 신청했어요.
+log in|접속하다|I can't log in to my account.|제 계정에 접속이 안 돼요.
+delete|삭제하다|I deleted the photo by mistake.|실수로 사진을 삭제했어요.
+attach|첨부하다|I forgot to attach the file.|파일 첨부하는 걸 깜빡했어요.
+storage|저장 공간|My phone is out of storage.|휴대폰 저장 공간이 다 찼어요.
+scam|사기|Be careful, it could be a scam.|조심하세요, 사기일 수 있어요.
+suspicious|수상한|I got a suspicious text message.|수상한 문자를 받았어요.
+hang up|전화를 끊다|Don't hang up yet.|아직 끊지 마세요.
+reach|연락이 닿다|You can reach me at this number.|이 번호로 연락하시면 돼요.
+turn down|(소리를) 줄이다, 거절하다|Could you turn down the volume?|소리 좀 줄여 주시겠어요?
+career|경력, 직업|He had a long career in teaching.|그는 오랫동안 교직에 있었어요.
+quit|그만두다|She quit her job to travel.|그녀는 여행하려고 직장을 그만뒀어요.
+deserve|~을 받을 만하다|You deserve a long vacation.|당신은 긴 휴가를 받을 만해요.
+achieve|이루다|I finally achieved my goal.|마침내 목표를 이뤘어요.
+effort|노력|Thank you for all your effort.|모든 노력에 감사해요.
+opportunity|기회|It's a great opportunity for you.|당신에게 아주 좋은 기회예요.
+responsible|책임이 있는|Who is responsible for this?|이건 누구 책임이에요?
+experience|경험|It was an unforgettable experience.|잊지 못할 경험이었어요.
+improve|나아지다, 향상시키다|My English is slowly improving.|제 영어가 조금씩 늘고 있어요.
+keep up|계속 유지하다|Keep up the good work.|지금처럼 계속 잘해 주세요.
+obviously|분명히|He was obviously tired.|그는 분명히 피곤해 보였어요.
+apparently|듣자 하니, 보아하니|Apparently, they moved to Busan.|듣자 하니 부산으로 이사 갔대요.
+eventually|마침내, 결국|Eventually, we found the house.|결국 그 집을 찾았어요.
+definitely|확실히, 꼭|I'll definitely come again.|꼭 다시 올게요.
+honestly|솔직히|Honestly, I don't like it much.|솔직히 별로 마음에 안 들어요.
+fortunately|다행히|Fortunately, nobody was hurt.|다행히 아무도 안 다쳤어요.
+gradually|서서히|My back is gradually getting better.|허리가 서서히 나아지고 있어요.
+rarely|거의 ~않다|I rarely eat fast food.|패스트푸드는 거의 안 먹어요.
+at least|적어도|Walk at least 30 minutes a day.|하루에 적어도 30분은 걸으세요.
+as soon as|~하자마자|Call me as soon as you arrive.|도착하자마자 전화하세요.
+even though|비록 ~이지만|I went out even though it was raining.|비가 오는데도 나갔어요.
+unless|~하지 않는 한|I won't go unless you come with me.|당신이 같이 안 가면 저도 안 가요.
+according to|~에 따르면|According to the news, it will snow.|뉴스에 따르면 눈이 온대요.
+instead of|~ 대신에|I drink tea instead of coffee.|커피 대신 차를 마셔요.
+in case|~할 경우에 대비해|Take a coat in case it gets cold.|추워질지 모르니 외투를 챙기세요.
+on purpose|일부러|I didn't do it on purpose.|일부러 그런 게 아니에요.
+by the way|그런데 말이야|By the way, how is your mother?|그런데 어머니는 어떻게 지내세요?
+as far as I know|내가 알기로는|As far as I know, he's still single.|제가 알기로 그는 아직 미혼이에요.
+no wonder|~할 만도 하다|No wonder you're tired.|피곤할 만도 하네요.
+it depends|상황에 따라 다르다|It depends on the weather.|날씨에 따라 달라요.
+make sense|말이 되다, 이해가 되다|That doesn't make sense.|그건 말이 안 돼요.
+feel like|~하고 싶은 기분이다|I feel like eating noodles.|국수가 먹고 싶어요.
+can't help|~하지 않을 수 없다|I can't help laughing at that joke.|그 농담에는 웃지 않을 수 없어요.
+keep in touch|연락하고 지내다|Let's keep in touch.|우리 연락하고 지내요.
+take a break|잠깐 쉬다|Let's take a break for ten minutes.|10분만 쉬어요.
+get used to|~에 익숙해지다|I'm getting used to the new phone.|새 휴대폰에 익숙해지고 있어요.
+take turns|번갈아 하다|We take turns cooking dinner.|우리는 저녁을 번갈아 만들어요.
+be about to|막 ~하려고 하다|I was about to call you.|막 전화하려던 참이었어요.
+on second thought|다시 생각해 보니|On second thought, I'll stay home.|다시 생각해 보니 집에 있을래요.
+so far|지금까지|So far, everything is going well.|지금까지는 다 잘되고 있어요.
 `,
 me: `
 agenda|안건, 의제|Let's go over the agenda first.|먼저 안건을 훑어보죠.
@@ -320,7 +320,7 @@ objective|목표|Our main objective is growth.|우리의 주된 목표는 성장
 postpone|연기하다|We had to postpone the call.|통화를 연기해야 했습니다.
 reschedule|일정을 다시 잡다|Can we reschedule for Thursday?|목요일로 일정을 다시 잡을 수 있을까요?
 summarize|요약하다|Let me summarize the key points.|핵심을 요약하겠습니다.
-takeaway|핵심 교훈, 요점|The key takeaway is speed.|핵심 요점은 속도입니다.
+takeaway|(회의·발표의) 핵심 요점|The key takeaway is speed.|핵심 요점은 속도입니다.
 wrap up|마무리하다|Let's wrap up in five minutes.|5분 안에 마무리합시다.
 attach|첨부하다|I've attached the report.|보고서를 첨부했습니다.
 acknowledge|수신을 확인하다, 인정하다|Please acknowledge this email.|이 메일의 수신을 확인해 주세요.
