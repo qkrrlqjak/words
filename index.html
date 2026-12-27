@@ -24,13 +24,14 @@ button,a.btn{display:block;width:100%;min-height:60px;padding:14px 18px;border:2
 button.main{background:var(--c);border-color:var(--c);color:#fff;font-size:21px}
 button:focus-visible,a:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 button:disabled{cursor:default}
+[hidden]{display:none!important}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .back{width:auto;min-height:48px;border:0;padding:8px 0;color:var(--sub);text-align:left}
 .bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:4px 0 20px}
 .bar i{display:block;height:100%;background:var(--c);transition:width .25s}
 .card{background:var(--soft);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:16px}
 .word{font-size:42px;font-weight:800;line-height:1.25;color:var(--c)}
-body[data-who=mom] :is(.word,.kanji,.ex,.list b,.opt,.msg){font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+body[data-who=mom] :is(.slot,.tiles,.blank,.word,.kanji,.ex,.list b,.opt,.msg){font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .kanji{font-size:24px;color:var(--sub)}
 .pron{font-size:25px;font-weight:700}
 .mean{font-size:27px;font-weight:700;margin-top:10px}
@@ -38,6 +39,13 @@ body[data-who=mom] :is(.word,.kanji,.ex,.list b,.opt,.msg){font-family:"Hiragino
 .ex small{display:block;font-size:18px;color:var(--sub)}
 .opt{font-size:21px}.opt small{display:block;font-weight:400;font-size:17px;color:var(--sub)}
 .opt.ok{border-color:var(--ok);background:#e5f5ed}.opt.no{border-color:var(--no);background:#fdecec}
+.type{display:block;width:100%;min-height:64px;padding:12px 16px;border:2px solid var(--c);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:24px;text-align:center;margin:0 0 12px}
+.type:focus{outline:3px solid #f2a900;outline-offset:2px}
+.blank{font-weight:800;color:var(--c);letter-spacing:.12em}
+.slot{min-height:60px;font-size:38px;font-weight:800;color:var(--c);letter-spacing:.1em}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+.tiles button{width:68px;min-height:64px;margin:0;padding:4px;font-size:30px}
+.tiles :disabled{opacity:.25}
 .say{min-height:52px;color:var(--c)}
 .msg{min-height:34px;font-weight:700}
 .list{list-style:none;margin:0;padding:0}
@@ -57,6 +65,7 @@ a.pick.mom{background:#b8324c}a.pick.dad{background:#1c55a8}a.pick.me{background
 .score th,.score td{padding:11px 4px;border-bottom:1px solid var(--line)}
 .score th:first-child{text-align:left}
 .score .today td{font-size:22px;font-weight:800}
+.score small{display:block;font-size:15px;color:var(--sub)}
 .score .full{color:var(--ok)}
 .score .none{color:var(--sub);font-weight:400!important;font-size:17px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -64,13 +73,14 @@ a.pick.mom{background:#b8324c}a.pick.dad{background:#1c55a8}a.pick.me{background
 </head>
 <body>
 <main id="app"></main>
-<script src="config.js"></script>
-<script src="words.js"></script>
+<!-- 파일을 고쳐 올릴 때마다 v 숫자를 올린다. 안 그러면 휴대폰이 옛 파일을 쓴다 -->
+<script src="config.js?v=3"></script>
+<script src="words.js?v=3"></script>
 <script>
 const PEOPLE = {
-  mom:{name:'엄마', title:'엄마 일본어', per:5,  lang:'ja-JP'},
-  dad:{name:'아빠', title:'아빠 영어',   per:10, lang:'en-US'},
-  me: {name:'나',   title:'비즈니스 영어', per:15, lang:'en-US'}
+  mom:{name:'엄마', title:'엄마 일본어', per:5,  review:3,  week:10, lang:'ja-JP'},
+  dad:{name:'아빠', title:'아빠 영어',   per:10, review:5,  week:20, lang:'en-US'},
+  me: {name:'나',   title:'비즈니스 영어', per:15, review:5,  week:20, lang:'en-US'}
 };
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -84,7 +94,8 @@ function parse(id){
     const f = line.split('|');
     return id==='mom'
       ? {i, w:f[0], kanji:f[1], pron:f[2], m:f[3], ex:f[4], exPron:f[5], exM:f[6]}
-      : {i, w:f[0], m:f[1], ex:f[2], exM:f[3]};
+      : {i, w:f[0], m:f[1], ex:f[2].replace(/[{}]/g,''), exM:f[3],
+         ans:(f[2].match(/\{(.+)\}/) || f[2].match(new RegExp('(?<![A-Za-z])('+f[0]+')(?![A-Za-z])','i')))[1]};
   });
 }
 // 한국 시간 기준 날짜
@@ -98,12 +109,18 @@ function mergeProgress(p){
   if(changed) try{ localStorage.setItem('family-progress',JSON.stringify(progress)); }catch(e){}
   return changed;
 }
+// 7일차마다 새 단어 없이 주간 시험을 본다
+const isWeekly = day => day%7===0;
 function today(id){
-  const total = Math.ceil(parse(id).length/PEOPLE[id].per), p = progress[id]||{n:0,date:''};
+  const lessons = Math.ceil(parse(id).length/PEOPLE[id].per), total = lessons+Math.floor((lessons-1)/6), p = progress[id]||{n:0,date:''};
   const passed = p.date===kst(), n = passed ? p.n-1 : p.n;   // 오늘 끝냈으면 다음 일차는 내일 열린다
-  return {day:n%total+1, round:Math.floor(n/total)+1, total, n, passed};
+  const day = n%total+1, round = Math.floor(n/total)+1;
+  return {day, round, total, n, passed, weekly:isWeekly(day), week:(round-1)*Math.floor(total/7)+day/7};
 }
-const wordsOf = (id,day) => parse(id).slice((day-1)*PEOPLE[id].per, day*PEOPLE[id].per);
+function wordsOf(id,day){
+  const per=PEOPLE[id].per, k=day-Math.floor(day/7);   // k = 이 날까지 배운 묶음 수
+  return parse(id).slice((isWeekly(day)?k-6:k-1)*per, k*per);
+}
 
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const $ = s => app.querySelector(s);
@@ -136,6 +153,43 @@ async function send(text,btn){
   btn.textContent = await copy(text) ? '복사됐어요. 카톡에 붙여넣으세요' : '복사가 안 돼요. 글을 길게 눌러 복사하세요';
 }
 
+/* ---------- 복습 주기 ----------
+   srs[단어 순서] = [단계, 다시 볼 날, 마지막으로 바뀐 날]  (날은 2026-12-01부터 센 일수)
+   단계 0 처음, 1 듣고 고르기, 2부터 직접 쓰기, 3 이상은 외운 단어, 5 복습 끝 */
+const dayNo = d => Math.round((Date.parse(d||kst())-Date.parse('2026-12-01'))/864e5);
+const GAP = [0,1,3,7,14], END = 1295;
+function unpack(str){
+  const o={};
+  if(/^([0-5][0-9a-z]{4})*$/.test(str||'')) for(let i=0;i*5<(str||'').length;i++){
+    const c=str.substr(i*5,5); if(c[0]!=='0') o[i]=[+c[0],parseInt(c.slice(1,3),36),parseInt(c.slice(3),36)];
+  }
+  return o;
+}
+function pack(){
+  const two=n=>Math.max(0,Math.min(END,n)).toString(36).padStart(2,'0');
+  return all.map(x=>{ const c=state.srs[x.i]; return c ? c[0]+two(c[1])+two(c[2]) : '00000'; }).join('');
+}
+// 다른 휴대폰이나 브라우저의 기록과 합친다. 더 나중에 바뀐 쪽이 남는다.
+function mergeSrs(str){
+  const o=unpack(str); let changed=false;
+  for(const i in o) if(all[i] && (!state.srs[i] || o[i][2]>state.srs[i][2])){ state.srs[i]=o[i]; changed=true; }
+  return changed;
+}
+// 이미 끝낸 일차인데 기록이 없는 단어는 복습 첫 단계로 넣는다
+function fillSrs(){
+  const p=progress[who]; if(!p) return;
+  const t=today(who);
+  for(let n=Math.max(0,p.n-t.total);n<p.n;n++) if(!isWeekly(n%t.total+1))
+    wordsOf(who,n%t.total+1).forEach(x=>{ state.srs[x.i] = state.srs[x.i] || [1,dayNo(p.date)+1,0]; });
+}
+function grade(x,right){
+  const now=dayNo(), c=state.srs[x.i]||[0,0,0];
+  if(!right) state.srs[x.i]=[1,now+1,now];
+  else if(!c[0] || c[1]<=now){ const b=Math.min(c[0]+1,5); state.srs[x.i]=[b, b===5?END:now+GAP[b], now]; }
+}
+const dueWords = skip => shuffle(all.filter(x=>{ const c=state.srs[x.i]; return c && c[0]<5 && c[1]<=dayNo() && !skip.some(y=>y.i===x.i); }))
+  .sort((a,b)=>state.srs[a.i][1]-state.srs[b.i][1]);
+
 /* ---------- 가족 점수판 ---------- */
 async function api(body){
   const r = await fetch(API, body ? {method:'POST',body:JSON.stringify(body)} : undefined);
@@ -149,11 +203,21 @@ async function showBoard(){
   box.innerHTML='<h2>가족 점수</h2><p class="sub">점수를 불러오는 중이에요.</p>';
   try{
     let res;
-    if(who && state.pending){ const p=state.pending; res=await api(p); if(state.pending===p) delete state.pending; save(); }
+    if(who && (state.pending || state.dirty)){
+      const p=state.pending, d=state.dirty;
+      res=await api({who,...p,srs:pack()});
+      if(state.pending===p) delete state.pending;
+      if(state.dirty===d) delete state.dirty;
+      save();
+    }
     else res=await api();
     const days=res.days;
     // 다른 휴대폰이나 브라우저에서 본 시험까지 반영한다
-    if(mergeProgress(res.progress||{}) && box.isConnected && $('#study')) return home();
+    const moved=mergeProgress(res.progress||{});
+    if(who){
+      const more=mergeSrs((res.srs||{})[who]); fillSrs(); save();
+      if((moved||more) && box.isConnected && $('#quiz')) return home();
+    }
     const ids=['mom','dad','me'], now=Date.parse(kst());
     const cell=v=>v?`<td class="${+v.score===+v.total?'full':''}">${+v.score}/${+v.total}</td>`:'<td class="none">아직</td>';
     const rows=Array.from({length:7},(_,n)=>{
@@ -161,7 +225,14 @@ async function showBoard(){
       if(n && !r) return '';
       return `<tr class="${n?'':'today'}"><th scope="row">${n?+d.slice(5,7)+'/'+ +d.slice(8):'오늘'}</th>${ids.map(i=>cell(r&&r[i])).join('')}</tr>`;
     }).join('');
-    box.innerHTML=`<h2>가족 점수</h2><table class="score"><tr><th scope="col">날짜</th>${ids.map(i=>`<th scope="col">${i==='me'&&(who==='mom'||who==='dad'||isFamily)?MY_NAME:PEOPLE[i].name}</th>`).join('')}</tr>${rows}</table>`;
+    const head=first=>`<tr><th scope="col">${first}</th>${ids.map(i=>`<th scope="col">${i==='me'&&(who==='mom'||who==='dad'||isFamily)?MY_NAME:PEOPLE[i].name}</th>`).join('')}</tr>`;
+    const row=(name,f)=>`<tr><th scope="row">${name}</th>${ids.map(i=>f(i)||'<td class="none">아직</td>').join('')}</tr>`;
+    const known=i=>Object.values(unpack((res.srs||{})[i])).filter(c=>c[0]>=3).length;
+    const records=!res.streak ? '' : `<h2>가족 기록</h2><table class="score">${head('')}
+      ${row('연속 출석',i=>+res.streak[i]?`<td>${+res.streak[i]}일 🔥</td>`:'')}
+      ${row('외운 단어',i=>`<td>${known(i)}개</td>`)}
+      ${row('주간 시험',i=>{ const w=(res.weeks||{})[i]; return w?`<td class="${+w.score===+w.total?'full':''}">${+w.score}/${+w.total}<small>${+w.no}주차</small></td>`:''; })}</table>`;
+    box.innerHTML=`<h2>가족 점수</h2><table class="score">${head('날짜')}${rows}</table>${records}`;
   }catch(e){
     box.innerHTML='<h2>가족 점수</h2><p class="sub">점수를 못 불러왔어요. 내 점수는 휴대폰에 저장돼 있어요.</p><button id="retry">다시 불러오기</button>';
     box.querySelector('#retry').onclick=showBoard;
@@ -170,7 +241,7 @@ async function showBoard(){
 
 /* ---------- 전달 화면 (기본 주소) ---------- */
 const nameOf = id => id==='me' ? MY_NAME : PEOPLE[id].name;
-const lessonLine = id => { const t=today(id); return `${t.round>1?`${t.round}회차 `:''}${t.day}일차, ${PEOPLE[id].per}개`; };
+const lessonLine = id => { const t=today(id); return `${t.round>1?`${t.round}회차 `:''}${t.day}일차, ${t.weekly?'주간 시험':PEOPLE[id].per+'개'}`; };
 function familyMessage(){
   const d=kst().split('-');
   return `📚 오늘의 단어 (${+d[1]}/${+d[2]})\n\n${['mom','dad','me'].map(id=>`${nameOf(id)} ${id==='mom'?'일본어':'영어'} ${lessonLine(id)}`).join('\n')}\n\n👇 눌러서 본인 이름을 고르세요\n${base}?who=family`;
@@ -202,32 +273,38 @@ let P, all, state;
 const KEY = 'family-words-'+who;
 function load(){
   try{ state=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
-  state = state||{done:{},wrong:{}};
+  state = state||{done:{}};
+  state.srs = state.srs||{}; delete state.wrong;
   // 날짜로 넘어가던 옛 버전에서 이미 1일차를 본 기록
   if(!progress[who] && state.done['1-1']) mergeProgress({[who]:{n:1,date:'2026-12-27'}});
+  fillSrs();
 }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
 
 function home(){
   const t=today(who), list=wordsOf(who,t.day), did=state.done[t.round+'-'+t.day];
-  const wrong=all.filter(x=>state.wrong[x.w]);
+  const due=dueWords(list), extra=t.weekly?0:Math.min(due.length,P.review);
+  const known=Object.values(state.srs).filter(c=>c[0]>=3).length;
+  const intro=t.weekly ? '주간 시험이에요. 새 단어 없이 이번 주 단어로만 봐요.' : t.passed ? `오늘은 ${list.length}개예요.` : `${t.round>1?'':'새 '}단어 ${list.length}개${extra?`, 복습 ${extra}개`:''}예요.`;
   draw(`<h1>${P.title}</h1>
-  <p class="sub">${t.round>1?`${t.round}회차 복습, `:''}${t.day}일차. 오늘은 ${list.length}개예요.${did?` 시험 ${did.score}/${did.total}점.`:''}</p>
-  <p class="note">${t.passed?'오늘 시험 끝! 다음 단어는 내일 열려요.':'시험까지 봐야 다음 일차로 넘어가요.'}</p>
+  <p class="sub">${t.round>1?`${t.round}회차, `:''}${t.day}일차. ${intro}${did?` 시험 ${did.score}/${did.total}점.`:''}${known?` 지금까지 외운 단어 ${known}개.`:''}</p>
+  <p class="note">${t.passed?'오늘 시험 끝! 다음 일차는 내일 열려요.':'시험까지 봐야 다음 일차로 넘어가요.'}</p>
   ${inKakao?`<div class="note"><p>발음 소리가 안 나면 인터넷 앱으로 열어 주세요.</p><button id="ext">인터넷 앱으로 열기</button></div><br>`:''}
-  <button class="main" id="study">${did?'다시 공부하기':'공부 시작'}</button>
-  <button id="quiz">바로 시험 보기</button>
-  ${wrong.length?`<button id="wrong">틀린 단어 복습 (${wrong.length}개)</button>`:''}
+  ${t.weekly?`<button class="main" id="quiz">주간 시험 보기</button><button id="study">이번 주 단어 훑어보기</button>`
+    :`<button class="main" id="study">${did?'다시 공부하기':'공부 시작'}</button><button id="quiz">바로 시험 보기</button>`}
+  <button id="write">${who==='mom'?'글자 맞추기 연습':'빈칸 쓰기 연습'}</button>
+  ${t.passed&&due.length?`<button id="due">밀린 복습 하기 (${due.length}개)</button>`:''}
   <div id="board"></div>
-  <h2>오늘 단어</h2>
+  <h2>${t.weekly?'이번 주 단어':'오늘 단어'}</h2>
   <ul class="list">${list.map(x=>`<li><b>${x.w}</b><span>${x.m}</span></li>`).join('')}</ul>
   <h2>지난 단어</h2>
   <div class="days">${Array.from({length:t.total},(_,i)=>i+1).map(n=>
-    `<button data-d="${n}" class="${state.done[t.round+'-'+n]?'done':''} ${n===t.day?'now':''}" ${t.round===1&&n>t.day?'disabled':''} aria-label="${n}일차">${n}</button>`).join('')}</div>`);
+    `<button data-d="${n}" class="${state.done[t.round+'-'+n]?'done':''} ${n===t.day?'now':''}" ${t.round===1&&n>t.day?'disabled':''} aria-label="${n}일차${isWeekly(n)?' 주간 시험':''}">${isWeekly(n)?'시험':n}</button>`).join('')}</div>`);
   showBoard();
   $('#study').onclick=()=>study(list,t.day);
   $('#quiz').onclick=()=>quiz(list,t.day);
-  if(wrong.length) $('#wrong').onclick=()=>study(wrong.slice(0,P.per),0);
+  $('#write').onclick=()=>quiz(shuffle(list).slice(0,P.week),0,'write');
+  if($('#due')) $('#due').onclick=()=>quiz(due.slice(0,P.review),0,'due');
   if(inKakao) $('#ext').onclick=openExternal;
   on('.days button',el=>study(wordsOf(who,+el.dataset.d),+el.dataset.d));
 }
@@ -246,7 +323,7 @@ function study(list,day,i=0){
   ${i?'<button id="prev">이전 단어</button>':''}`);
   $('.back').onclick=home;
   if(canSpeak){ $('#s1').onclick=()=>speak(x.w,P.lang); $('#s2').onclick=()=>speak(x.ex.replace(/ /g,who==='mom'?'':' '),P.lang); }
-  $('#next').onclick=()=>i+1<list.length?study(list,day,i+1):quiz(list,day);
+  $('#next').onclick=()=>i+1<list.length?study(list,day,i+1):quiz(list,day,day?undefined:'write');
   if(i) $('#prev').onclick=()=>study(list,day,i-1);
 }
 
@@ -257,63 +334,151 @@ function options(x){
   return shuffle([x,...ok.slice(0,3)]);
 }
 
-function quiz(list,day){
-  // 예전에 틀린 단어를 최대 3개 섞는다
-  const old = day ? shuffle(all.filter(x=>state.wrong[x.w] && !list.some(y=>y.i===x.i))).slice(0,3) : [];
-  const total=list.length+old.length;
-  const queue=shuffle([...list,...old]).map((x,n)=>({x,toWord:n%2===1,first:true}));
-  let score=0, cleared=0; const missed=[];
+// 답 비교: 대소문자, 띄어쓰기 개수, 하이픈은 따지지 않는다
+const norm = s => s.toLowerCase().replace(/[’‘]/g,"'").replace(/-/g,' ').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function oneOff(a,b){   // 한 글자 차이 (빠짐, 더함, 바뀜, 이웃한 두 글자 순서)
+  if(Math.abs(a.length-b.length)>1) return false;
+  let i=0; while(i<a.length && a[i]===b[i]) i++;
+  return a.slice(i+1)===b.slice(i+1) || a.slice(i)===b.slice(i+1) || a.slice(i+1)===b.slice(i)
+    || (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+}
+
+// mode: 없음 = 그날 시험, 'write' = 쓰기 연습(기록 안 함), 'due' = 밀린 복습
+function quiz(list,day,mode){
+  const weekly=day && isWeekly(day), t0=today(who);
+  // 주간 시험은 자주 틀린 단어부터 뽑고, 매일 시험에는 복습할 단어를 섞는다
+  const box=x=>(state.srs[x.i]||[0])[0];
+  const items = weekly ? shuffle(list).sort((a,b)=>box(a)-box(b)).slice(0,P.week)
+    : day===t0.day ? [...list,...dueWords(list).slice(0,P.review)] : list;
+  const kind=(x,n)=>{
+    if(mode==='write' || box(x)>=2 || (weekly && n%2)) return 'write';
+    if(box(x)===1 && canSpeak) return 'listen';
+    return n%2 ? 'word' : 'mean';
+  };
+  const total=items.length, queue=shuffle(items).map((x,n)=>({x,kind:kind(x,n),first:true}));
+  let score=0, cleared=0; const missed=[], marks=[];
+  const top=(q,text)=>`<button class="back">← 그만하기</button>
+    <div class="bar"><i style="width:${cleared/total*100}%"></i></div>
+    <p class="sub">${q.first?'':'다시 한 번! '}${text}</p>`;
+  const bottom='<div class="msg" role="status"></div><button class="main" id="next" hidden>다음</button>';
 
   function ask(){
     if(!queue.length) return finish();
-    const q=queue.shift(), x=q.x, opts=options(x);
-    draw(`<button class="back">← 그만하기</button>
-    <div class="bar"><i style="width:${cleared/total*100}%"></i></div>
-    <p class="sub">${q.first?'':'다시 한 번! '}${q.toWord?'맞는 단어를 고르세요':'뜻을 고르세요'}</p>
-    <div class="card">${q.toWord?`<div class="mean">${x.m}</div>`:face(x)}</div>
-    ${opts.map(o=>`<button class="opt" data-i="${o.i}">${q.toWord?o.w+(o.pron?`<small>${o.pron}</small>`:''):o.m}</button>`).join('')}
-    <div class="msg" role="status"></div><button class="main" id="next" hidden>다음</button>`);
+    const q=queue.shift();
+    if(q.kind==='write') who==='mom' ? tiles(q) : typing(q); else pick(q);
     $('.back').onclick=home;
-    if(!q.toWord) speak(x.w,P.lang);
+  }
+  function say(text,color){ $('.msg').textContent=text; $('.msg').style.color=color; }
+  function done(q,right){
+    const x=q.x;
+    if(q.first){ marks.push([x,right]); if(right) score++; else missed.push(x); }
+    if(right) cleared++; else queue.push({...q,first:false});
+    say(right ? '맞았어요!' : `정답: ${q.kind==='write'&&x.ans?x.ans:x.w} = ${x.m}`, right?'var(--ok)':'var(--no)');
+    $('#next').hidden=false; $('#next').focus({preventScroll:true}); $('#next').scrollIntoView({block:'nearest'});
+    $('#next').onclick=ask;
+  }
+
+  function pick(q){
+    const x=q.x, listen=q.kind==='listen', toWord=q.kind==='word';
+    draw(`${top(q,listen?'잘 듣고 뜻을 고르세요':toWord?'맞는 단어를 고르세요':'뜻을 고르세요')}
+    <div class="card" id="face">${listen?'<button class="say" id="again">🔊 다시 듣기</button><button class="say" id="mute">소리가 안 나요</button>':toWord?`<div class="mean">${x.m}</div>`:face(x)}</div>
+    ${options(x).map(o=>`<button class="opt" data-i="${o.i}">${toWord?o.w+(o.pron?`<small>${o.pron}</small>`:''):o.m}</button>`).join('')}${bottom}`);
+    if(!toWord) speak(x.w,P.lang);
+    if(listen){ $('#again').onclick=()=>speak(x.w,P.lang); $('#mute').onclick=()=>{ $('#face').innerHTML=face(x); }; }
     on('.opt',el=>{
       const right=+el.dataset.i===x.i;
       app.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(+b.dataset.i===x.i) b.classList.add('ok'); });
-      if(right){
-        cleared++;
-        if(q.first){ score++; if(state.wrong[x.w] && --state.wrong[x.w]<=0) delete state.wrong[x.w]; }
-      }else{
-        el.classList.add('no');
-        if(q.first){ missed.push(x); state.wrong[x.w]=2; }
-        queue.push({...q,first:false});
-      }
-      save();
-      if(q.toWord) speak(x.w,P.lang);
-      $('.msg').textContent = right ? '맞았어요!' : `정답: ${x.w} = ${x.m}`;
-      $('.msg').style.color = right ? 'var(--ok)' : 'var(--no)';
-      $('#next').hidden=false; $('#next').focus({preventScroll:true}); $('#next').scrollIntoView({block:'nearest'});
-      $('#next').onclick=ask;
+      if(!right) el.classList.add('no');
+      if(listen) $('#face').innerHTML=face(x);
+      if(toWord) speak(x.w,P.lang);
+      done(q,right);
     });
   }
+
+  // 영어: 예문의 빈칸을 자판으로 채운다. 첫 글자와 글자 수가 힌트
+  function typing(q){
+    const x=q.x, hint=x.ans.split(' ').map(w=>w[0]+'_'.repeat(w.length-1)).join(' ');
+    draw(`${top(q,'빈칸에 들어갈 말을 쓰세요')}
+    <div class="card"><div class="mean">${x.m}</div><div class="ex"><span id="ex">${x.ex.replace(x.ans,`<span class="blank">${hint}</span>`)}</span><small>${x.exM}</small></div></div>
+    <form><input class="type" aria-label="빈칸에 들어갈 말" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <button class="main" id="check">확인</button></form><button id="skip">모르겠어요</button>${bottom}`);
+    const input=$('.type'); input.focus({preventScroll:true});
+    let retry=true;
+    const end=right=>{
+      input.disabled=true; $('#check').remove(); $('#skip').remove();
+      $('#ex').innerHTML=x.ex.replace(x.ans,`<span class="blank">${x.ans}</span>`);
+      speak(x.ex,P.lang); done(q,right);
+    };
+    $('form').onsubmit=e=>{
+      e.preventDefault();
+      if(input.disabled) return;
+      const a=norm(input.value), b=norm(x.ans);
+      if(!a) return;
+      if(a===b) return end(true);
+      const base=a===norm(x.w);
+      if(retry && (base || (b.length>3 && oneOff(a,b)))){
+        retry=false;
+        say(base?'단어는 맞았어요! 글자 수에 맞게 모양을 바꿔 보세요.':'거의 맞았어요! 한 번 더 써 보세요.','var(--c)');
+        return input.focus();
+      }
+      end(false);
+    };
+    $('#skip').onclick=()=>end(false);
+  }
+
+  // 일본어: 글자 조각을 순서대로 누른다
+  function tiles(q){
+    const x=q.x, kana=[...x.w], fits=x.ex.includes(x.w);
+    const decoy=shuffle([...new Set(all.flatMap(y=>[...y.w]))].filter(c=>!kana.includes(c))).slice(0,kana.length<4?3:2);
+    draw(`${top(q,'글자를 순서대로 눌러 단어를 만드세요')}
+    <div class="card"><div class="mean">${x.m}</div><div class="slot" aria-live="polite"></div>
+    ${fits?`<div class="ex"><span id="ex">${x.ex.split(x.w).join(`<span class="blank">${'＿'.repeat(kana.length)}</span>`)}</span><small>${x.exM}</small></div>`:''}</div>
+    <div class="tiles">${shuffle([...kana,...decoy]).map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="row"><button id="undo">지우기</button><button id="skip">모르겠어요</button></div>${bottom}`);
+    let picked=[], retry=true;
+    const show=()=>{ $('.slot').textContent=picked.map(b=>b.dataset.c).join('')+'＿'.repeat(kana.length-picked.length); };
+    const end=right=>{
+      app.querySelectorAll('.tiles button').forEach(b=>b.disabled=true); $('#undo').parentNode.remove();
+      $('.slot').textContent=x.w;
+      $('.slot').insertAdjacentHTML('afterend',`<div class="pron">${x.pron}</div>`);
+      if(fits) $('#ex').textContent=x.ex;
+      speak(x.w,P.lang); done(q,right);
+    };
+    on('.tiles button',b=>{
+      b.disabled=true; picked.push(b); show();
+      if(picked.length<kana.length) return;
+      if(picked.map(b=>b.dataset.c).join('')===x.w) return end(true);
+      if(!retry) return end(false);
+      retry=false; picked.forEach(b=>b.disabled=false); picked=[]; show();
+      say('아쉬워요! 한 번 더 해 보세요.','var(--c)');
+    });
+    $('#undo').onclick=()=>{ const b=picked.pop(); if(b) b.disabled=false; show(); };
+    $('#skip').onclick=()=>end(false);
+    show();
+  }
+
   function finish(){
+    if(mode!=='write'){ marks.forEach(([x,right])=>grade(x,right)); state.dirty=Date.now(); }
     if(day){
       const t=today(who), k=t.round+'-'+day, best=state.done[k];
       if(!best || score/total>=best.score/best.total) state.done[k]={score,total};
-      // 오늘 단어 시험만 가족에게 공개한다. 전송에 실패하면 다음에 열 때 다시 보낸다.
+      // 오늘 시험만 가족에게 공개한다. 전송에 실패하면 다음에 열 때 다시 보낸다.
       if(day===t.day){
         mergeProgress({[who]:{n:t.n+1,date:kst()}});
         const p=state.pending;
-        if(API && !(p && p.date===kst() && p.score/p.total>score/total)) state.pending={date:kst(),who,score,total,n:t.n+1};
+        if(API && !(p && p.date===kst() && p.score/p.total>score/total)) state.pending={date:kst(),who,score,total,n:t.n+1,...(t.weekly?{week:t.week}:{})};
       }
-      save();
     }
-    draw(`<h1>${score===total?'다 맞았어요!':'시험 끝!'}</h1>
+    save();
+    const name=weekly?'주간 시험':day?day+'일차 시험':mode==='write'?'쓰기 연습':'복습';
+    draw(`<h1>${score===total?'다 맞았어요!':name+' 끝!'}</h1>
     <div class="card"><div class="word">${score} / ${total}</div><p class="sub">한 번에 맞힌 개수</p></div>
     ${missed.length?`<h2>틀린 단어</h2><ul class="list">${missed.map(x=>`<li><b>${x.w}</b><span>${x.m}</span></li>`).join('')}</ul><br>`:''}
     <div id="board"></div><br>
     <button class="main" id="brag">결과 카톡으로 보내기</button>
     ${missed.length?'<button id="again">틀린 단어 다시 공부</button>':''}
     <button id="home">처음으로</button>`);
-    $('#brag').onclick=e=>send(`${P.title} ${day?day+'일차':'복습'} 시험 끝! ${total}개 중 ${score}개 맞았어요 💯`,e.currentTarget);
+    $('#brag').onclick=e=>send(`${P.title} ${name} 끝! ${total}개 중 ${score}개 맞았어요 💯`,e.currentTarget);
     if(missed.length) $('#again').onclick=()=>study(missed,0);
     $('#home').onclick=home;
     showBoard();
